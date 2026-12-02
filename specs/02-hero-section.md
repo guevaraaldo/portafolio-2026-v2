@@ -18,7 +18,7 @@ Es la primera sección visible de la página y la primera consumidora de la mock
 - `provideHttpClient(withFetch())` en `src/app/app.config.ts`.
 - Componente standalone `src/app/hero/` (`hero.ts`, `hero.html`, `hero.css`, `hero.spec.ts`): selector `app-hero`, clase `Hero`, datos vía `rxResource` sobre el servicio.
 - Sección con `id="inicio"` (id reservado por el header de la SPEC 01), fiel a `design/code.html` líneas 204–262 sin variantes `dark:`: fondo `surface-bright`, `min-h-[80vh]`, blobs decorativos difuminados (`primary-container`/`tertiary-container`, `opacity-20`, `pointer-events-none`), layout de dos columnas centrado en móvil.
-- Columna de texto: etiqueta mono hardcodeada "FullStack Developer Jr" (uppercase, `tracking-widest`, `text-primary`); `h1` = `about.nombreCompleto` (`display-lg-mobile` / `display-lg`); párrafo = `about.descripcion` tal cual; botones "Ver proyectos" (primario, ancla `#proyectos`) y "GitHub" (secundario outline, `https://github.com/NokrisMx`, `target="_blank"` + `rel="noopener noreferrer"`).
+- Columna de texto: etiqueta mono hardcodeada "Backend Developer Jr" (uppercase, `tracking-widest`, `text-primary`); `h1` = `about.nombreCompleto` (`display-lg-mobile` / `display-lg`); párrafo = `about.descripcion` tal cual; botones "Ver proyectos" (primario, ancla `#proyectos`) y "GitHub" (secundario outline, `https://github.com/NokrisMx`, `target="_blank"` + `rel="noopener noreferrer"`).
 - Tarjeta visual derecha (`hidden md:block`, como el prototipo): marco con degradado `from-surface-container-high to-surface` rotado 3° que se endereza en hover, e `<img>` con `[src]="about().foto"` y `alt` que incluye el nombre.
 - Estados con signals: cargando → skeleton con la estructura del hero (placeholders de texto e imagen); error → mensaje discreto + botón "Reintentar" (`reload()` del resource); éxito → hero completo.
 - Carpeta `public/assets/images/` versionada (con `.gitkeep`); el usuario coloca ahí `profile.png` (el API la referencia como `/assets/images/profile.png`).
@@ -96,7 +96,7 @@ const API_URL = 'https://69d19cab5043d95be971190e.mockapi.io/api/v1/portfolio';
 // → portfolio.isLoading() / portfolio.error() / portfolio.value()?.about / portfolio.reload()
 ```
 
-Constantes del hero (no vienen en el API): `ROLE_LABEL = 'FullStack Developer Jr'`, `GITHUB_URL = 'https://github.com/NokrisMx'`.
+Constantes del hero (no vienen en el API): `ROLE_LABEL = 'Backend Developer Jr'`, `GITHUB_URL = 'https://github.com/NokrisMx'`.
 
 ## Implementation plan
 
@@ -116,7 +116,7 @@ Constantes del hero (no vienen en el API): `ROLE_LABEL = 'FullStack Developer Jr
 - [x] `ng test --watch=false` pasa en verde (specs de App, Header, Hero y PortfolioService).
 - [x] La sección renderiza con `id="inicio"` y el link "Inicio" del header la activa al estar en ella.
 - [x] El `h1` muestra `about.nombreCompleto` y el párrafo `about.descripcion`, ambos traídos de la mock API (no hardcodeados).
-- [x] La etiqueta superior muestra "FullStack Developer Jr" en `label-mono`, `text-primary` y uppercase.
+- [x] La etiqueta superior muestra "Backend Developer Jr" en `label-mono`, `text-primary` y uppercase.
 - [x] El botón primario "Ver proyectos" apunta a `#proyectos`.
 - [x] El botón secundario "GitHub" apunta a `https://github.com/NokrisMx` con `target="_blank"` y `rel="noopener noreferrer"`.
 - [x] La imagen derecha usa `[src]` desde `about.foto` (`/assets/images/profile.png`), con `alt` que incluye el nombre, y está oculta en viewport < 768px.
@@ -130,7 +130,7 @@ Constantes del hero (no vienen en el API): `ROLE_LABEL = 'FullStack Developer Jr
 - **Sí:** `PortfolioService` + modelos ahora (elección del usuario): el hero es la primera sección y las demás reutilizarán la misma capa.
 - **Sí:** `HttpClient` con `withFetch()` + `rxResource` en el componente. Idiomático en Angular 22 zoneless; `reload()` da el "Reintentar" gratis.
 - **Sí:** el servicio desenpaqueta el arreglo y entrega el primer `Portfolio`; arreglo vacío → error (el contrato documenta un arreglo con un elemento).
-- **Sí:** etiqueta "FullStack Developer Jr", labels de botones y URL de GitHub hardcodeados: no vienen en el API (igual que el email del header en SPEC 01).
+- **Sí:** etiqueta "Backend Developer Jr", labels de botones y URL de GitHub hardcodeados: no vienen en el API (igual que el email del header en SPEC 01).
 - **Sí:** `about.descripcion` tal cual para el párrafo: el API es la fuente de verdad, aunque difiera del copy en inglés del prototipo.
 - **Sí:** hero directo en `app.html` (página única con anclas, hereda la decisión de SPEC 01); `app.routes.ts` sigue vacío.
 - **Sí:** imagen derecha oculta en móvil (`hidden md:block`), fiel al prototipo.

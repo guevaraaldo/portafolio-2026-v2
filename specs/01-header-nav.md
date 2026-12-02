@@ -15,7 +15,7 @@ Es la primera pieza de UI de la app, que hoy solo tiene el placeholder del CLI. 
 
 - Bloque `@theme` en `src/styles.css` con los tokens de `design/DESIGN.md` (colores, tipografía, spacing, radios) — config CSS-first de Tailwind v4, sin `tailwind.config.js`.
 - Import de PrimeIcons en `src/styles.css` (`@import 'primeicons/primeicons.css';`).
-- `src/index.html`: `lang="es"`, title `Aldo Guevara Muñoz | FullStack Developer` y carga de Inter (400/600/700) y JetBrains Mono (500) con `preconnect` y `display=swap`.
+- `src/index.html`: `lang="es"`, title `Aldo Guevara Muñoz | Backend Developer` y carga de Inter (400/600/700) y JetBrains Mono (500) con `preconnect` y `display=swap`.
 - Componente standalone `src/app/shared/header/` (`header.ts`, `header.html`, `header.css`, `header.spec.ts`): selector `app-header`, clase `Header`.
 - Barra fija arriba (fondo `surface`, borde inferior `outline-variant`, sombra sutil) con: brand "Aldo Guevara Muñoz" → `#inicio`; 6 links desktop; CTA "Contacto" (`mailto:guevaraaldo44@gmail.com`).
 - Links desktop con labels `Inicio`, `Sobre mí`, `Experiencia`, `Proyectos`, `Habilidades`, `Educación` apuntando a los fragments `#inicio`, `#sobre-mi`, `#experiencia`, `#proyectos`, `#habilidades`, `#educacion`.
@@ -85,7 +85,7 @@ Convención: los ids de sección viven en minúsculas, sin acentos y con guiones
 - [x] El botón hamburguesa abre/cierra el panel, `aria-expanded` refleja el estado y el panel lista los 6 links + CTA.
 - [x] Hacer click en un link del panel móvil, o pulsar Escape, o click en el backdrop, cierra el panel.
 - [x] Sin secciones en el DOM, el link "Inicio" renderiza con estilo activo (color `primary`, bold, borde inferior) y los demás con estilo inactivo.
-- [x] El HTML raíz tiene `lang="es"`, title `Aldo Guevara Muñoz | FullStack Developer` y carga Inter/JetBrains Mono.
+- [x] El HTML raíz tiene `lang="es"`, title `Aldo Guevara Muñoz | Backend Developer` y carga Inter/JetBrains Mono.
 - [x] `src/styles.css` define el bloque `@theme` con los tokens de `design/DESIGN.md` e importa primeicons; no existe `tailwind.config.js`.
 - [x] El header no usa clases `dark:` y su CSS de componente queda por debajo del presupuesto de 4kB.
 

@@ -4,7 +4,7 @@ import { PortfolioService } from '../shared/services/portfolio.service';
 import { Portfolio } from '../shared/models/portfolio.models';
 import { GITHUB_URL } from '../shared/constants/portfolio-links';
 
-export const ROLE_LABEL = 'FullStack Developer Jr';
+export const ROLE_LABEL = 'Backend Developer Jr';
 
 @Component({
   imports: [],
